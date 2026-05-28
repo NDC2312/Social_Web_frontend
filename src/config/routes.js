@@ -6,6 +6,8 @@ export const routes = {
 
     dashboard: '/trang-chu',
 
+    post: '/posts/create',
+
     // friend
     friends: '/ban-be',
     friendsSuggest: '/ban-be/goi-y',
@@ -17,6 +19,7 @@ export const routes = {
 
     // user
     profile: '/profile',
+    search: '/search',
 
     // admin
     admin: '/admin/dashboard',

@@ -1,15 +1,77 @@
-import httpRequest from "../config/axios";
+import httpRequest from '../config/axios';
 
-// LIST user in admin
-
-// client
+// [POST] /api/v1/post/create
 export const createPost = async (data) => {
-  try {
-    const res = await httpRequest.post("/post/create", data, {
-      headers: {
-        "Content-Type": "multipart/form-data",
-      },
+    const res = await httpRequest.post('/post/create', data, {
+        headers: {
+            'Content-Type': 'multipart/form-data',
+        },
     });
+
     return res.data;
-  } catch (error) {}
+};
+
+// [GET] /api/v1/post/feed
+export const getFeedPosts = async ({ limit = 10, cursor } = {}) => {
+    const res = await httpRequest.get('/post/feed', {
+        params: {
+            limit,
+            cursor,
+        },
+    });
+
+    return res.data;
+};
+
+// [GET] /api/v1/post/me
+export const getMyPosts = async () => {
+    const res = await httpRequest.get('/post/me');
+    return res.data;
+};
+
+// [GET] /api/v1/post/:id
+export const getPostDetail = async (postId) => {
+    const res = await httpRequest.get(`/post/${postId}`);
+    return res.data;
+};
+
+// [PATCH] /api/v1/post/edit/:id
+export const editPost = async (postId, data) => {
+    const res = await httpRequest.patch(`/post/edit/${postId}`, data, {
+        headers: {
+            'Content-Type': 'multipart/form-data',
+        },
+    });
+
+    return res.data;
+};
+
+// [PATCH] /api/v1/post/delete/:id
+export const deletePost = async (postId) => {
+    const res = await httpRequest.patch(`/post/delete/${postId}`);
+    return res.data;
+};
+
+// [POST] /api/v1/post/pin/:id
+export const pinPost = async (postId) => {
+    const res = await httpRequest.post(`/post/pin/${postId}`);
+    return res.data;
+};
+
+// [DELETE] /api/v1/post/pin/:id
+export const unpinPost = async (postId) => {
+    const res = await httpRequest.delete(`/post/pin/${postId}`);
+    return res.data;
+};
+
+// [POST] /api/v1/post/share/:postId
+export const sharePost = async (postId) => {
+    const res = await httpRequest.post(`/post/share/${postId}`);
+    return res.data;
+};
+
+// [GET] /api/v1/post/related/:id
+export const getRelatedPosts = async (postId) => {
+    const res = await httpRequest.get(`/post/related/${postId}`);
+    return res.data;
 };
