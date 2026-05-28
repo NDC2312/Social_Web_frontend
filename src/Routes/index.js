@@ -9,20 +9,16 @@ import Register from '../pages/Auth/register';
 
 // layout
 import DashboardLayout from '../layout/Dashboard';
-import FriendLayout from '../layout/Friends/friend.layout';
 import ProfileLayout from '../layout/ProfileLayout';
 
 // dashboard
-import Post from '../pages/Post/post';
-
+import DashboardPage from '../pages/Dashboard';
 // messenger
-import Messenger from '../pages/Messenger';
+import MessengerLayout from '../layout/Messenger/MessengerLayout';
+import Messenger from '../pages/Messenger/Messenger';
 
 // friend
-import Friends from '../pages/Friends';
-import Suggestion from '../pages/Friends/Suggestion';
-import Accept from '../pages/Friends/Accept';
-import ListFriends from '../pages/Friends/ListFriends';
+import Friends from '../pages/Friends/FriendsPage';
 
 // user
 import ProfilePage from '../pages/User/ProfilePage';
@@ -36,7 +32,6 @@ const publicRoute = [
     { path: config.routes.home, component: Home, layout: null },
     { path: config.routes.login, component: Login, layout: null },
     { path: config.routes.register, component: Register, layout: null },
-    { path: config.routes.post, component: Post },
     {
         path: config.routes.profile,
         component: ProfileLayout,
@@ -46,39 +41,23 @@ const publicRoute = [
     {
         path: config.routes.friends,
         component: Friends,
-        layout: FriendLayout,
+        layout: DashboardLayout,
         protected: ProtectedRoute,
-        children: [
-            {
-                path: config.routes.friendsSuggest,
-                component: Suggestion,
-            },
-            {
-                path: config.routes.friendsAccept,
-                component: Accept,
-            },
-            {
-                path: config.routes.friendsList,
-                component: ListFriends,
-            },
-        ],
     },
 
     {
         path: config.routes.dashboard,
-        component: DashboardLayout,
-        layout: null,
+        component: DashboardPage,
+        layout: DashboardLayout,
         protected: ProtectedRoute,
     },
     {
         path: config.routes.messenger,
         component: Messenger,
-        layout: null,
+        layout: MessengerLayout,
         protected: ProtectedRoute,
     },
     { path: '*', component: Error, layout: null },
-
-    // { path: config.routes.dashboard, component: Dashboard, layout:Dash },
 ];
 
 const privateRoute = [

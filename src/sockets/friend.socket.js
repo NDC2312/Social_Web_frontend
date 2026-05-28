@@ -1,27 +1,73 @@
-import socket from "../config/socket";
+import { toast } from 'react-toastify';
+import { getSocket } from '../config/socket';
 
-// add friend
-export const addFriend = (userId) => {
-  socket.emit("CLIENT_ADD_FRIEND", userId);
+export const registerFriendSocketEvents = ({
+    onRequestReceived,
+    onRequestCancelled,
+    onFriendAccepted,
+    onRequestRefused,
+} = {}) => {
+    const socket = getSocket();
+
+    if (!socket) {
+        console.log('Socket chưa được connect');
+        return;
+    }
+
+    // Xóa listener cũ trước khi đăng ký listener mới
+    socket.off('SERVER_FRIEND_REQUEST_RECEIVED');
+    socket.off('SERVER_FRIEND_REQUEST_CANCELLED');
+    socket.off('SERVER_ACCEPT_FRIEND_SUCCESS');
+    socket.off('SERVER_FRIEND_REQUEST_REFUSED');
+
+    socket.on('SERVER_FRIEND_REQUEST_RECEIVED', (data) => {
+        console.log('SERVER_FRIEND_REQUEST_RECEIVED:', data);
+
+        toast.info(`${data?.sender?.fullName || 'Ai đó'} đã gửi lời mời kết bạn`);
+
+        if (onRequestReceived) {
+            onRequestReceived(data);
+        }
+    });
+
+    socket.on('SERVER_FRIEND_REQUEST_CANCELLED', (data) => {
+        console.log('SERVER_FRIEND_REQUEST_CANCELLED:', data);
+
+        toast.info('Lời mời kết bạn đã được hủy');
+
+        if (onRequestCancelled) {
+            onRequestCancelled(data);
+        }
+    });
+
+    socket.on('SERVER_ACCEPT_FRIEND_SUCCESS', (data) => {
+        console.log('SERVER_ACCEPT_FRIEND_SUCCESS:', data);
+
+        toast.success('Kết bạn thành công');
+
+        if (onFriendAccepted) {
+            onFriendAccepted(data);
+        }
+    });
+
+    socket.on('SERVER_FRIEND_REQUEST_REFUSED', (data) => {
+        console.log('SERVER_FRIEND_REQUEST_REFUSED:', data);
+
+        toast.info('Lời mời kết bạn đã bị từ chối');
+
+        if (onRequestRefused) {
+            onRequestRefused(data);
+        }
+    });
 };
 
-// cancel friend
-export const cancelFriend = (userId) => {
-  socket.emit("CLIENT_CANCEL_FRIEND", userId);
-};
+export const unregisterFriendSocketEvents = () => {
+    const socket = getSocket();
 
-// refuse friend
-export const refuseFriend = (userId) => {
-  socket.emit("CLIENT_REFUSE_FRIEND", userId);
-};
+    if (!socket) return;
 
-// accept friend
-export const acceptFriend = (userId) => {
-  socket.emit("CLIENT_ACCEPT_FRIEND", userId);
-};
-
-// listen event from server
-export const listenFriendEvent = (handlers) => {
-  socket.on("SERVER_RETURN_LENGTH_ACCEPT_FRIENDS", handlers.onLengthChange);
-  socket.on("SERVER_RETURN_INFO_ACCEPT_FRIENDS", handlers.onInfoChange);
+    socket.off('SERVER_FRIEND_REQUEST_RECEIVED');
+    socket.off('SERVER_FRIEND_REQUEST_CANCELLED');
+    socket.off('SERVER_ACCEPT_FRIEND_SUCCESS');
+    socket.off('SERVER_FRIEND_REQUEST_REFUSED');
 };

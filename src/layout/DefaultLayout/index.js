@@ -7,22 +7,40 @@ import { useSelector } from 'react-redux';
 function DefaultLayout({ children }) {
     const { theme } = useSelector((state) => state.theme);
     const user = useSelector((state) => state.user);
+
     console.log(user);
     console.log('theme', theme);
+
     return (
-        <div className="min-h-screen flex flex-col">
+        <div className="min-h-screen bg-bg-light dark:bg-surface-darker">
             <Header />
-            <div className="pt-[38px] md:pt-[59px] overflow-x-hidden">
-                <div className="h-[calc(100vh-59px)] w-screen grid grid-cols-11 md:gap-x-12 px-3 sm:px-7 md:px-10 py-2 md:py-[10px] relative">
-                    <div className="col-span-11 md:col-span-3 h-full overflow-y-hidden hover:overflow-y-auto transition-all duration-300 relative order-1">
+
+            <div className="pt-[38px] md:pt-[59px]">
+                <div className="flex h-[calc(100vh-59px)] w-full overflow-hidden">
+                    {/* CỘT TRÁI - SLIDER */}
+                    <div className="hidden h-full shrink-0 bg-white md:block md:w-[240px] lg:w-[300px] xl:w-[320px] dark:bg-surface-cardDark">
                         <Slider />
                     </div>
-                    <div className="col-span-11 md:col-span-5 h-full shrink-0 order-3 md:order-2 bg-white">
-                        {children}
-                    </div>
-                    <div className="col-span-11 md:col-span-3 relative order-2 md:order-3 ">
-                        <Suggest />
-                    </div>
+
+                    {/* CỘT GIỮA + PHẢI */}
+                    <main className="min-w-0 flex-1 overflow-y-auto">
+                        <div
+                            className="
+                                grid min-h-full w-full grid-cols-1 gap-6
+                                py-3 pb-20
+                                md:py-4
+                                lg:grid-cols-[minmax(0,1fr)_300px]
+                                xl:grid-cols-[minmax(0,1fr)_320px]
+                            "
+                        >
+                            <div className="min-w-0 px-3 md:px-5">{children}</div>
+
+                            {/* CỘT PHẢI - GỢI Ý */}
+                            <aside className="hidden h-full bg-white lg:block dark:bg-surface-cardDark">
+                                <Suggest />
+                            </aside>
+                        </div>
+                    </main>
                 </div>
             </div>
         </div>
